@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+torch
+transformers
+peft
+accelerate
+safetensors
+openai
+python-dotenv
+

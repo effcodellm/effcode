@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* =========================================================
+   E Cube — Design Tokens
+   Efficient · Exact · Executable
+   Locked visual system — warm palette, light + dark themes.
+
+   Locked colors:
+     #524646  source dark brown
+     #A8A492  olive-gray                   (Efficient)
+     #FCF2E5  warm cream                   (Exact)
+     #EC5B38  orange accent                (Executable)
+
+   Theme model: :root holds LIGHT theme values (the default on first
+   load). Adding a `dark` class to <html> (via useTheme.ts) switches to
+   the DARK theme values below, which are the project's original,
+   unchanged dark-mode design — preserved exactly as-is.
+
+   Both themes are built from the same four locked colors, with roles
+   inverted between them (e.g. dark brown is the background in dark mode
+   and the text color in light mode) rather than introducing new hues.
+   Values that don't differ between themes (the orange accent, danger,
+   radii) are declared once and simply inherit into `.dark`.
+   ========================================================= */
+
+:root {
+  /* Surfaces — four distinct depth layers, darkest(recessed) to lightest(elevated) */
+  --e-bg-base: #f7f2ea; /* page background */
+  --e-bg-surface: #fcfaf6; /* main cards */
+  --e-bg-elevated: #ffffff; /* elevated / most prominent cards */
+  --e-bg-recessed: #f0e9dc; /* inputs, code viewport — sits below surface */
+
+  /* Borders — literal low-opacity dark-brown, visible on any light surface */
+  --e-border-subtle: color-mix(in srgb, #524646 10%, transparent);
+  --e-border-strong: color-mix(in srgb, #524646 22%, transparent);
+
+  /* Text — dark brown primary, softened brown-olive secondary/tertiary */
+  --e-text-primary: #524646;
+  --e-text-secondary:#524646;
+  --e-text-tertiary: #524646;
+
+  /* Stage colors — same locked mapping; efficient/exact adjusted for
+     contrast against light surfaces where they're used as a foreground
+     (progress bar fills, small status dots). Orange is unchanged. */
+  --e-stage-efficient: #524646;
+  --e-stage-exact: #524646;
+  --e-stage-executable: #ec5b38;
+
+  /* Status — warning adjusted for light-surface contrast; danger already
+     reads as a dark red and needs no change, so it isn't redeclared in
+     .dark below (it inherits). */
+  --e-danger: color-mix(in srgb, #ec5b38 72%, black 28%);
+  --e-warning: color-mix(in srgb, #ec5b38 65%, #524646 35%);
+
+  /* E3 score gradient — the three pillars together (brand hex, theme-independent) */
+  --e-score-gradient: linear-gradient(135deg, #a8a492 0%, #fcf2e5 50%, #ec5b38 100%);
+
+  /* Radii — theme-independent */
+  --e-radius-lg: 16px;
+  --e-radius-md: 10px;
+  --e-radius-sm: 7px;
+}
+
+/* Dark theme — the project's original dark-mode design, unchanged. */
+.dark {
+  --e-bg-base: #292323;
+  --e-bg-surface: #342d2d;
+  --e-bg-elevated: #3d3535;
+  --e-bg-recessed: #262222;
+
+  --e-border-subtle: color-mix(in srgb, #a8a492 18%, transparent);
+  --e-border-strong: color-mix(in srgb, #a8a492 36%, transparent);
+
+  --e-text-primary: #fcf2e5;
+  --e-text-secondary: #a8a492;
+  --e-text-tertiary:#fcf2e5;
+
+  --e-stage-efficient:#fcf2e5;
+  --e-stage-exact: #fcf2e5;
+
+  --e-warning: color-mix(in srgb, #ec5b38 62%, #fcf2e5 38%);
+}
+
+@theme inline {
+  --color-e-bg-base: var(--e-bg-base);
+  --color-e-bg-surface: var(--e-bg-surface);
+  --color-e-bg-elevated: var(--e-bg-elevated);
+  --color-e-bg-recessed: var(--e-bg-recessed);
+
+  --color-e-border-subtle: var(--e-border-subtle);
+  --color-e-border-strong: var(--e-border-strong);
+
+  --color-e-text-primary: var(--e-text-primary);
+  --color-e-text-secondary: var(--e-text-secondary);
+  --color-e-text-tertiary: var(--e-text-tertiary);
+
+  --color-e-efficient: var(--e-stage-efficient);
+  --color-e-exact: var(--e-stage-exact);
+  --color-e-executable: var(--e-stage-executable);
+
+  --color-e-danger: var(--e-danger);
+  --color-e-warning: var(--e-warning);
+
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --radius-e-lg: var(--e-radius-lg);
+  --radius-e-md: var(--e-radius-md);
+  --radius-e-sm: var(--e-radius-sm);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--e-bg-base);
+  color: var(--e-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth cross-theme transition for elements that don't already define
+   their own (component-level Tailwind transition utilities, e.g. button
+   hover states, take precedence over this baseline via Tailwind's
+   utilities cascade layer, so this doesn't affect existing interactions). */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: ease;
+  transition-duration: 300ms;
+}
+
+::selection {
+  background: color-mix(in srgb, #ec5b38 35%, transparent);
+  color: var(--e-text-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--e-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--e-border-strong);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--e-stage-executable);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

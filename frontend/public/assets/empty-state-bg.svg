@@ -1,0 +1,29 @@
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="e3-blob-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8A492" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#A8A492" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="e3-blob-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCF2E5" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#FCF2E5" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="e3-blob-c" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#EC5B38" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#EC5B38" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <path
+    fill="url(#e3-blob-a)"
+    d="M0,120 C120,40 260,10 400,60 C540,110 620,220 800,180 L800,0 L0,0 Z"
+  />
+  <path
+    fill="url(#e3-blob-b)"
+    d="M0,400 C160,340 320,380 460,320 C610,256 700,300 800,260 L800,400 L0,400 Z"
+  />
+  <path
+    fill="url(#e3-blob-c)"
+    d="M120,400 C200,300 260,200 400,190 C520,182 560,260 640,220 C700,192 740,140 800,150 L800,400 Z"
+  />
+</svg>
